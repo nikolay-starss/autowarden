@@ -1,0 +1,7 @@
+{
+  "key.autowarden.toggle": "Toggle AutoWarden",
+  "key.autowarden.trainer": "Toggle Walk Trainer",
+  "key.autowarden.record": "Start Recording",
+  "key.autowarden.stop": "Stop Recording",
+  "category.autowarden": "AutoWarden"
+}

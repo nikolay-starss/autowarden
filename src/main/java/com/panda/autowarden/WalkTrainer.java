@@ -14,6 +14,7 @@ public class WalkTrainer {
     public static final List<Sample> recording = new ArrayList<>();
     public static boolean isRecording = false;
     public static boolean isPlaying = false;
+    public static boolean isPaused = false;
     private static int playIndex = 0;
     private static int tickCounter = 0;
 
@@ -21,12 +22,18 @@ public class WalkTrainer {
         recording.clear();
         isRecording = true;
         isPlaying = false;
+        isPaused = false;
         playIndex = 0;
         tickCounter = 0;
     }
 
     public static void stopRecording() {
         isRecording = false;
+        isPaused = false;
+    }
+
+    public static void pauseRecording() {
+        isPaused = !isPaused;
     }
 
     public static void startPlayback() {
@@ -40,12 +47,19 @@ public class WalkTrainer {
         isPlaying = false;
     }
 
+    public static String getStatus() {
+        if (isRecording && isPaused) return "REC PAUSED";
+        if (isRecording) return "REC ON";
+        if (isPlaying) return "PLAY";
+        return "IDLE";
+    }
 
     public static void tick(MinecraftClient client) {
         if (client.player == null) return;
         ClientPlayerEntity p = client.player;
 
         if (isRecording) {
+            if (isPaused) return;
             Sample s = new Sample();
             s.yaw = p.getYaw();
             s.pitch = p.getPitch();

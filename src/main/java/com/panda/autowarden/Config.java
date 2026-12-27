@@ -9,16 +9,19 @@ import java.nio.file.Path;
 public class Config {
     public boolean autoWarden = false;
     public boolean walkTrainer = false;
-    public boolean autoReturnHome = false;
-    public boolean autoEat = false;
-    public boolean autoInvisibility = false;
-    public boolean autoDump = false;
-    public String homeCoords = "0,64,0";
-    public String dumpChestCoords = "0,64,0";
-    public double teleportSpeed = 1.0;
+    public boolean autoReturnHome = true;
+    public boolean autoEat = true;
+    public boolean autoInvisibility = true;
+    public boolean autoDump = true;
+    public String tpCommand = "clan home";
+    public String tpName = "warden";
+    public String homeCommand = "home";
+    public String homeName = "home";
+    public int chestsBeforeReturn = 5;
     public int eatThreshold = 18;
-    public int invisDuration = 180;
-
+    public int scanRadius = 64;
+    public int stuckTicks = 20;
+    public String lang = "RU";
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("autowarden.json");
@@ -50,4 +53,7 @@ public class Config {
             }
         } catch (Exception ignored) {}
     }
+
+    public boolean isRu() { return "RU".equalsIgnoreCase(lang); }
+    public void toggleLang() { lang = isRu() ? "EN" : "RU"; }
 }
